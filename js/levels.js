@@ -1,0 +1,58 @@
+/* TT Honk Honk: the levels, made by tools/make-levels.js (run it again to change them; don't edit by hand).
+   24 🐣 EASY levels for Tommy (tiny 4 x 4 car parks up to 6 x 6) and 24 🔥 NORMAL levels for Teddy, the last one
+   45 moves long. "best" is the fewest moves (one move = one car driving any distance); tools/check.js proves
+   every level can be solved in exactly that many. */
+(function () {
+  'use strict';
+  const HH = (globalThis.HH = globalThis.HH || {});
+  HH.LEVELS = [
+    { id: 'e1', tier: 'easy', layout: '.X../.Xa./..a./....', best: 1 },
+    { id: 'e2', tier: 'easy', layout: 'aX../aX../bb../....', best: 2 },
+    { id: 'e3', tier: 'easy', layout: '.Xbb/.X../a.../acc.', best: 2 },
+    { id: 'e4', tier: 'easy', layout: 'aX../aX../..b./ccb.', best: 3 },
+    { id: 'e5', tier: 'easy', layout: '..Xa/..Xa/bc../bcdd', best: 4 },
+    { id: 'e6', tier: 'easy', layout: '..X./.aX./bacc/bdd.', best: 5 },
+    { id: 'e7', tier: 'easy', layout: '..X../aaXb./dccb./d..../.....', best: 3 },
+    { id: 'e8', tier: 'easy', layout: '...Xc/a.bXc/a.b../..bdd/.eee.', best: 4 },
+    { id: 'e9', tier: 'easy', layout: '.aaX./...X./..dbb/..dcc/.ee..', best: 5 },
+    { id: 'e10', tier: 'easy', layout: '.Xaaa/bXcd./b.cd./...e./ff.e.', best: 6 },
+    { id: 'e11', tier: 'easy', layout: '.X.../.X..c/e.ddc/e.ab./ffab.', best: 7 },
+    { id: 'e12', tier: 'easy', layout: 'bb.X./dd.Xc/eee.c/afff./a.ggg', best: 8 },
+    { id: 'e13', tier: 'easy', layout: 'a...X./a.e.X./bbe.../.c.ddd/.c..../ff....', best: 4 },
+    { id: 'e14', tier: 'easy', layout: 'aa..X./.gbbX./.gdddc/ee.ffc/.....c/......', best: 5 },
+    { id: 'e15', tier: 'easy', layout: '...X../bbbX.a/.....a/..cdda/..ceee/..ff..', best: 6 },
+    { id: 'e16', tier: 'easy', layout: '....X./aa..Xf/b..ccf/b..eee/bd.g../.d.ghh', best: 7 },
+    { id: 'e17', tier: 'easy', layout: 'a..X../a..X../ab.ddd/.beec./..ffc./..ggc.', best: 7 },
+    { id: 'e18', tier: 'easy', layout: '....X./....X./ea.bb./eaccdd/..f.gg/..f...', best: 8 },
+    { id: 'e19', tier: 'easy', layout: '...X../...X../.ccdd./ffe.../baegg./bahhh.', best: 9 },
+    { id: 'e20', tier: 'easy', layout: 'a..X../ab.Xd./.bffd./.bcgg./..c.he/iijjhe', best: 9 },
+    { id: 'e21', tier: 'easy', layout: '..X.../.eXb../.e.bdd/ce.ba./cfffa./..gghh', best: 10 },
+    { id: 'e22', tier: 'easy', layout: 'daaX../debXcc/hebff./h.ggg./jji.../..i...', best: 11 },
+    { id: 'e23', tier: 'easy', layout: '..X.bb/a.Xcc./addd../a..fee/g..f.h/giii.h', best: 12 },
+    { id: 'e24', tier: 'easy', layout: '.X.bbb/.Xde../a.def./aggefc/iih..c/jjh..c', best: 13 },
+    { id: 'n1', tier: 'normal', layout: 'aaXbb./ecXd../ec.d../ff.d../ghiijj/ghkkk.', best: 13 },
+    { id: 'n2', tier: 'normal', layout: '.aabXc/..fbXc/def.gg/dehhh./je...i/j.kk.i', best: 14 },
+    { id: 'n3', tier: 'normal', layout: '.Xb.e./.Xbce./a.gcff/a.giid/.jjh.d/kkkh.d', best: 15 },
+    { id: 'n4', tier: 'normal', layout: '...Xbb/...Xcc/.ddeef/a.gggf/ahhhii/jj.kk.', best: 16 },
+    { id: 'n5', tier: 'normal', layout: '...Xaa/eddX.c/efggbc/.f..bh/.fjjih/kkk.ih', best: 17 },
+    { id: 'n6', tier: 'normal', layout: 'cabbX./ca..Xd/ceff.d/ieghhd/iegjj./...kkk', best: 18 },
+    { id: 'n7', tier: 'normal', layout: '...Xaa/...X.i/.bcddi/ebcfff/ebgghh/jj....', best: 19 },
+    { id: 'n8', tier: 'normal', layout: 'aaX..g/..X..g/.ddd.g/beeff./bchhii/bcjjj.', best: 20 },
+    { id: 'n9', tier: 'normal', layout: '.X.caa/.X.c.b/..eedb/.gggdf/..hhdf/.iijjf', best: 21 },
+    { id: 'n10', tier: 'normal', layout: 'aaXbch/..Xbch/ddeec./f..jgg/fiij../...kkk', best: 22 },
+    { id: 'n11', tier: 'normal', layout: '.X..f./.Xddf./ceeef./c.abgg/hhab../.iijj.', best: 23 },
+    { id: 'n12', tier: 'normal', layout: 'bbb.X./.ddfX./.i.fee/aigghh/a.jkkc/a.j..c', best: 24 },
+    { id: 'n13', tier: 'normal', layout: '..bXc./..bXc./..eegg/iif..d/hafjjd/hakkkd', best: 25 },
+    { id: 'n14', tier: 'normal', layout: 'caXbbf/caX..f/cddeef/.gg.h./.ii.h./jjkkk.', best: 26 },
+    { id: 'n15', tier: 'normal', layout: 'd..Xaa/dccX../d.beef/..bggf/hhh..i/jjkk.i', best: 27 },
+    { id: 'n16', tier: 'normal', layout: 'aX.cdd/aX.cee/afffgh/ii..gh/..b.gj/kkb..j', best: 28 },
+    { id: 'n17', tier: 'normal', layout: 'caag.b/c.Xg.b/ddXgee/fff.../..iih./jjkkh.', best: 30 },
+    { id: 'n18', tier: 'normal', layout: 'bba.../.Xaccc/dXeef./d.ggf./d..hii/jj.hkk', best: 32 },
+    { id: 'n19', tier: 'normal', layout: 'fd.Xaa/fd.X.c/fd.eec/ggg.jh/iib.jh/..b.kk', best: 34 },
+    { id: 'n20', tier: 'normal', layout: 'aXddef/aX..ef/agggef/..bchh/iibc../.jj.kk', best: 36 },
+    { id: 'n21', tier: 'normal', layout: 'eaaiX./ef.iX./ef.dd./gghh.b/..c..b/jjckkb', best: 38 },
+    { id: 'n22', tier: 'normal', layout: 'abcdd./abcX.f/aggXef/iih.ej/..hkkj/..lllj', best: 40 },
+    { id: 'n23', tier: 'normal', layout: 'aaa.Xb/ccc.Xb/ff...k/dighhk/digejj/dlle..', best: 42 },
+    { id: 'n24', tier: 'normal', layout: '..dXcc/eedX.h/aff.kh/agg.kh/ibjjj./ib.lll', best: 45 },
+  ];
+})();

@@ -1,0 +1,4 @@
+[
+ { "label": "prefs", "js": "localStorage.setItem('claudeGames.muted', '1'); localStorage.removeItem('claudeGames.lang'); localStorage.removeItem('honkHonkTT.v1'); location.reload(); 'reload'", "wait": 4500 },
+ { "label": "title", "js": "game.hold(true); game.step(4.6); game.step(0.2); 'demo ' + game.G.demo.board.moves + ' moves'", "wait": 900, "shot": "screenshot" }
+]
